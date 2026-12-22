@@ -1,0 +1,9 @@
+[Unit]
+Description=Refresh and Check Firmware Updates
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/fwupdmgr refresh --force
+ExecStart=/usr/bin/fwupdmgr get-updates

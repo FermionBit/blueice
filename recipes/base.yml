@@ -1,0 +1,44 @@
+name: blueice-base
+description: A forked BlueBuild GNOME bootc image.
+base-image: ghcr.io/ublue-os/silverblue-main
+image-version: latest
+
+modules:
+  - type: files
+    files:
+      - source: system
+        destination: /
+
+  - type: dnf
+    repos:
+      copr:
+        - atim/starship
+    install:
+      packages:
+        - micro
+        - starship
+        - distrobox
+        - git
+        - fastfetch
+        - htop
+        - fwupd
+    remove:
+      packages:
+        - gnome-software
+
+  - type: default-flatpaks
+    configurations:
+      - scope: system
+        notify: true
+        install:
+          - org.mozilla.firefox
+          - org.gnome.Loupe
+          - page.tesk.Refine
+          - dev.qwery.AddWater
+          - com.github.tchx84.Flatseal
+          - io.github.flattool.Warehouse
+          - io.missioncenter.MissionCenter
+      - scope: user
+        notify: false
+
+  - type: signing
