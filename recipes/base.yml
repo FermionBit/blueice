@@ -37,7 +37,9 @@ modules:
           - dev.qwery.AddWater
           - com.github.tchx84.Flatseal
           - io.github.flattool.Warehouse
+
       - scope: user
         notify: false
+        install: []
 
   - type: signing
