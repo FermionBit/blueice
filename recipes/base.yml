@@ -1,6 +1,6 @@
 name: blueice-base
 description: A forked BlueBuild GNOME bootc image.
-base-image: ghcr.io/ublue-os/silverblue-main
+base-image: ghcr.io/blue-build/base-images/fedora-silverblue 
 image-version: latest
 
 modules:
@@ -15,13 +15,13 @@ modules:
         - atim/starship
     install:
       packages:
-        - micro
         - starship
         - distrobox
         - git
         - fastfetch
         - htop
         - fwupd
+        - papirus-icon-theme
     remove:
       packages:
         - gnome-software
@@ -37,7 +37,6 @@ modules:
           - dev.qwery.AddWater
           - com.github.tchx84.Flatseal
           - io.github.flattool.Warehouse
-          - io.missioncenter.MissionCenter
       - scope: user
         notify: false
 
