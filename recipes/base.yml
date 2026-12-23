@@ -32,7 +32,7 @@ modules:
         - edk2-ovmf
         - guestfs-tools
         - xorriso
-    remove:
+    remove:i
       packages:
         - gnome-software
         - gnome-software-rpm-ostree
@@ -40,8 +40,8 @@ modules:
   - type: systemd
     system:
       enabled:
-        cockpit.socket
-        flatpak-system-update.timer
+        - cockpit.socket
+        - flatpak-system-update.timer
 
   - type: default-flatpaks
     configurations:

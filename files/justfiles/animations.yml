@@ -1,0 +1,16 @@
+# Toggle GNOME desktop animations on or off
+animations-toggle:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    current="$(gsettings get org.gnome.desktop.interface enable-animations)"
+    if [[ "$current" == "true" ]]; then
+        gsettings set org.gnome.desktop.interface enable-animations false
+        echo "GNOME animations disabled."
+    else
+        gsettings set org.gnome.desktop.interface enable-animations true
+        echo "GNOME animations enabled."
+    fi
+
+# Show current GNOME animation setting
+animations-status:
+    @gsettings get org.gnome.desktop.interface enable-animations
