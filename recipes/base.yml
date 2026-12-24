@@ -32,7 +32,7 @@ modules:
         - edk2-ovmf
         - guestfs-tools
         - xorriso
-    remove:i
+    remove:
       packages:
         - gnome-software
         - gnome-software-rpm-ostree
