@@ -79,6 +79,4 @@ modules:
       enabled:
         - netbird.service
 
-  - type: justfiles
-
   - type: signing
