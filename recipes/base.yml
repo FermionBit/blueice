@@ -13,6 +13,7 @@ modules:
     repos:
       copr:
         - atim/starship
+        - still/netbird
     install:
       packages:
         - starship
@@ -32,6 +33,7 @@ modules:
         - edk2-ovmf
         - guestfs-tools
         - xorriso
+        - netbird
     remove:
       packages:
         - gnome-software
@@ -71,6 +73,11 @@ modules:
       - Just Perfection
       - Tiling Shell
       - GSConnect
+
+  - type: systemd
+    system:
+      enabled:
+        - netbird.service
 
   - type: justfiles
 
