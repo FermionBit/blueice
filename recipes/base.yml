@@ -1,6 +1,6 @@
 name: blueice
 description: A forked BlueBuild GNOME bootc image.
-base-image: ghcr.io/blue-build/base-images/fedora-silverblue 
+base-image: ghcr.io/blue-build/base-images/fedora-silverblue
 image-version: 45
 
 modules:
@@ -21,11 +21,6 @@ modules:
         - fwupd
         - lm_sensors
         - papirus-icon-theme
-        - cockpit-ws
-        - cockpit-system
-        - cockpit-ostree
-        - cockpit-podman
-        - cockpit-machines
         - qemu-kvm-core
         - libvirt
         - virt-install
@@ -34,6 +29,7 @@ modules:
         - guestfs-tools
         - xorriso
         - netbird
+        - steam-devices
     remove:
       packages:
         - gnome-software
@@ -51,18 +47,17 @@ modules:
           - com.github.tchx84.Flatseal
           - io.github.flattool.Warehouse
           - io.github.fabrialberio.pinapp
-
       - scope: user
         notify: false
         install: []
-        
+
   - type: brew
     nofile-limits: true
     brew-analytics: false
     auto-update: true
     auto-upgrade: true
     direct-pull: true
-    
+
   - type: gnome-extensions
     install:
       - Night Theme Switcher
@@ -78,7 +73,5 @@ modules:
     system:
       enabled:
         - netbird.service
-
-  - type: justfiles
 
   - type: signing
